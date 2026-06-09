@@ -60,7 +60,7 @@ const Features = () => {
           {features.map((feature, index) => (
             <div 
               key={index} 
-              className="bg-white rounded-xl p-6 shadow-sm hover-scale"
+              className="bg-card text-card-foreground border border-border/50 rounded-xl p-6 shadow-sm hover-scale"
             >
               <div className="h-12 w-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4">
                 {feature.icon}

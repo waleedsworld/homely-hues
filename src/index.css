@@ -75,6 +75,25 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Consistent, visible keyboard focus for accessibility */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Respect users who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -102,23 +121,27 @@
   .glass-panel {
     @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-sm;
   }
-  
+
+  .dark .glass-panel {
+    @apply bg-card/80 border-white/10 text-card-foreground;
+  }
+
   .subtle-scroll {
     scrollbar-width: thin;
-    scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
   }
-  
+
   .subtle-scroll::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
-  
+
   .subtle-scroll::-webkit-scrollbar-track {
     background: transparent;
   }
-  
+
   .subtle-scroll::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 0, 0, 0.1);
+    background-color: hsl(var(--muted-foreground) / 0.3);
     border-radius: 20px;
   }
 

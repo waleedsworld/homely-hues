@@ -189,7 +189,7 @@ const Design = () => {
             </p>
           </div>
           
-          <div className="bg-white rounded-xl shadow-sm p-6 mb-8 animate-scale-in">
+          <div className="bg-card text-card-foreground border rounded-xl shadow-sm p-6 mb-8 animate-scale-in">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-xl font-medium">Upload Your Room</h2>
               {isSubscribed && (

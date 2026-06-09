@@ -102,7 +102,7 @@ const Auth = () => {
       <Navbar />
       
       <div className="container mx-auto px-4 py-24">
-        <div className="max-w-md mx-auto bg-white rounded-xl shadow-sm p-8">
+        <div className="max-w-md mx-auto bg-card text-card-foreground border rounded-xl shadow-sm p-8">
           <div className="text-center mb-8">
             <h1 className="text-2xl font-medium mb-2">
               {isLogin ? "Welcome Back" : "Create an Account"}

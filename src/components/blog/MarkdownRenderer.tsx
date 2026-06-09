@@ -219,7 +219,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ markdown, className
         }
         
         elements.push(
-          <p key={i} className="my-4 text-gray-800">
+          <p key={i} className="my-4 text-foreground">
             {renderLinks(line)}
           </p>
         );

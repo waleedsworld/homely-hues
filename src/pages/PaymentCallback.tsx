@@ -81,7 +81,7 @@ const PaymentCallback = () => {
       <Navbar />
       
       <div className="container mx-auto px-4 pt-24 pb-16">
-        <div className="max-w-md mx-auto bg-white rounded-xl shadow-sm p-8 text-center">
+        <div className="max-w-md mx-auto bg-card text-card-foreground border rounded-xl shadow-sm p-8 text-center">
           {status === 'loading' && (
             <>
               <Loader2 className="h-16 w-16 text-primary animate-spin mx-auto mb-6" />

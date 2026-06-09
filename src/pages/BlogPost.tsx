@@ -132,7 +132,7 @@ const BlogPost = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       <div className="container max-w-4xl mx-auto px-4 py-12">
         <div className="flex justify-between items-center mb-8">
           <Button onClick={handleBackClick} variant="outline" size="sm">
@@ -158,7 +158,7 @@ const BlogPost = () => {
         
         <div className="mt-8">
           <Separator className="my-4" />
-          <p className="text-center text-gray-500 text-sm">
+          <p className="text-center text-muted-foreground text-sm">
             Originally published at: <a 
               href={blogPost?.url} 
               target="_blank" 

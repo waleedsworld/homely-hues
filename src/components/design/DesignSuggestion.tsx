@@ -262,8 +262,8 @@ const DesignSuggestion = ({ roomImage, originalFile }: DesignSuggestionProps) =>
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl p-8 shadow-sm h-[500px] flex flex-col items-center justify-center text-center">
-        <Loader2 className="h-12 w-12 text-primary animate-spin mb-4" />
+      <div className="bg-card text-card-foreground border rounded-xl p-8 shadow-sm h-[500px] flex flex-col items-center justify-center text-center" role="status" aria-live="polite">
+        <Loader2 className="h-12 w-12 text-primary animate-spin mb-4" aria-hidden="true" />
         <h3 className="text-xl font-medium mb-2">Analyzing your room</h3>
         <p className="text-muted-foreground max-w-md">
           Our AI is analyzing your room and creating personalized interior design recommendations.
@@ -274,9 +274,9 @@ const DesignSuggestion = ({ roomImage, originalFile }: DesignSuggestionProps) =>
 
   if (apiError) {
     return (
-      <div className="bg-white rounded-xl p-8 shadow-sm text-center">
+      <div className="bg-card text-card-foreground border rounded-xl p-8 shadow-sm text-center">
         <div className="p-6 text-center">
-          <h3 className="text-xl font-medium mb-4 text-red-500">Analysis Failed</h3>
+          <h3 className="text-xl font-medium mb-4 text-destructive">Analysis Failed</h3>
           <p className="text-muted-foreground mb-4">
             {apiError}
           </p>
@@ -293,7 +293,7 @@ const DesignSuggestion = ({ roomImage, originalFile }: DesignSuggestionProps) =>
 
   if (!roomAnalysis) {
     return (
-      <div className="bg-white rounded-xl p-8 shadow-sm text-center">
+      <div className="bg-card text-card-foreground border rounded-xl p-8 shadow-sm text-center">
         <div className="p-6 text-center">
           <h3 className="text-xl font-medium mb-4">No analysis available</h3>
           <p className="text-muted-foreground mb-4">
@@ -308,7 +308,7 @@ const DesignSuggestion = ({ roomImage, originalFile }: DesignSuggestionProps) =>
   const { room_details } = roomAnalysis;
 
   return (
-    <div className="bg-white rounded-xl shadow-sm animate-scale-in overflow-hidden">
+    <div className="bg-card text-card-foreground border rounded-xl shadow-sm animate-scale-in overflow-hidden">
       {/* Room Details Panel */}
       <div className="p-6 border-b">
         <div className="flex items-center gap-2 mb-2">

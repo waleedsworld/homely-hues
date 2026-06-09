@@ -69,7 +69,7 @@ const PricingPlans = () => {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          <div className="bg-white rounded-xl shadow-sm p-8 border border-border hover:border-primary/20 transition-all">
+          <div className="bg-card text-card-foreground rounded-xl shadow-sm p-8 border border-border hover:border-primary/20 transition-all">
             <div className="mb-6">
               <h3 className="text-xl font-medium mb-2">Free Trial</h3>
               <p className="text-muted-foreground text-sm">Try once with no commitment</p>
@@ -104,7 +104,7 @@ const PricingPlans = () => {
             </CustomButton>
           </div>
           
-          <div className="bg-white rounded-xl shadow-sm p-8 border-2 border-primary relative transform hover:scale-105 transition-all">
+          <div className="bg-card text-card-foreground rounded-xl shadow-sm p-8 border-2 border-primary relative transform hover:scale-105 transition-all">
             {isSubscribed ? (
               <Badge variant="outline" className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-amber-500 text-white text-sm py-1 px-3 rounded-full flex items-center gap-1">
                 <Crown size={14} className="fill-white" />
@@ -171,7 +171,7 @@ const PricingPlans = () => {
             </CustomButton>
           </div>
           
-          <div className="bg-white rounded-xl shadow-sm p-8 border border-border hover:border-primary/20 transition-all">
+          <div className="bg-card text-card-foreground rounded-xl shadow-sm p-8 border border-border hover:border-primary/20 transition-all">
             <div className="mb-6">
               <h3 className="text-xl font-medium mb-2">Professional</h3>
               <p className="text-muted-foreground text-sm">For design professionals</p>
