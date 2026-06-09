@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Keep authenticated / transactional routes out of the index
+Disallow: /account
+Disallow: /auth
+Disallow: /payment-callback
+
+Sitemap: https://interior.techrealm.pk/sitemap.xml
