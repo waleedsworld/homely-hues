@@ -56,21 +56,21 @@ const NotFound = () => {
   // Show a loading state while checking for blog posts
   if (isChecking) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-100">
-        <div className="text-center max-w-md px-4">
-          <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4 text-primary" />
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="text-center max-w-md px-4" role="status" aria-live="polite">
+          <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4 text-primary" aria-hidden="true" />
           <h1 className="text-xl font-medium mb-4">Checking page...</h1>
-          <p className="text-gray-600 mb-4">We're checking if this content exists...</p>
+          <p className="text-muted-foreground mb-4">We're checking if this content exists...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+    <div className="min-h-screen flex items-center justify-center bg-background">
       <div className="text-center max-w-md px-4">
         <h1 className="text-6xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-8">
+        <p className="text-xl text-muted-foreground mb-8">
           We couldn't find the page you're looking for
         </p>
         

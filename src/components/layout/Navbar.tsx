@@ -98,9 +98,10 @@ const Navbar = () => {
 
   return (
     <nav
+      aria-label="Main navigation"
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         isScrolled
-          ? "py-3 bg-white/80 backdrop-blur-md shadow-sm"
+          ? "py-3 bg-background/80 backdrop-blur-md shadow-sm border-b border-border/60"
           : "py-5 bg-transparent"
       }`}
     >
@@ -181,28 +182,31 @@ const Navbar = () => {
             </Badge>
           )}
           
-          <Button 
-            variant="ghost" 
-            size="sm" 
-            className="p-1" 
+          <Button
+            variant="ghost"
+            size="sm"
+            className="p-1"
             onClick={handleAccountClick}
+            aria-label={isLoggedIn ? "Go to account" : "Log in"}
           >
-            {isLoggedIn ? <User size={18} /> : <LogIn size={18} />}
+            {isLoggedIn ? <User size={18} aria-hidden="true" /> : <LogIn size={18} aria-hidden="true" />}
           </Button>
-          
+
           <button
             className="p-2"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
           >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            {mobileMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-md shadow-md py-4 animate-fade-in">
+        <div id="mobile-menu" className="md:hidden absolute top-full left-0 w-full bg-background/95 backdrop-blur-md shadow-md border-b border-border/60 py-4 animate-fade-in">
           <div className="container mx-auto px-4 flex flex-col gap-4">
             {navLinks.map((link) => (
               <Link
