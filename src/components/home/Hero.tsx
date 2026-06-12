@@ -3,10 +3,21 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { CustomButton } from "../ui/CustomButton";
 import { ArrowRight } from "lucide-react";
+import { useExperiment } from "@/hooks/useExperiment";
+import { HERO_CTA_EXPERIMENT } from "@/lib/experiments";
+
+const HERO_CTA_COPY: Record<
+  (typeof HERO_CTA_EXPERIMENT.variants)[number],
+  string
+> = {
+  design_your_space: "Design Your Space",
+  try_it_free: "Try It Free",
+};
 
 const Hero = () => {
   const [isLoaded, setIsLoaded] = useState(false);
   const navigate = useNavigate();
+  const { variant, track } = useExperiment(HERO_CTA_EXPERIMENT);
 
   useEffect(() => {
     setIsLoaded(true);
@@ -40,9 +51,9 @@ const Hero = () => {
               Upload a photo of your room and get personalized interior design recommendations in seconds.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Link to="/design">
+              <Link to="/design" onClick={() => track("cta_click")}>
                 <CustomButton size="lg" className="group">
-                  Design Your Space
+                  {HERO_CTA_COPY[variant]}
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </CustomButton>
               </Link>
