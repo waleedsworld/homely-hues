@@ -5,6 +5,7 @@ import { ThumbsUp, ThumbsDown, Download, ArrowRight, ArrowLeft, Loader2, Palette
 import { toast } from "sonner";
 import { analyzeRoomImage, RoomAnalysis } from "../../services/interiorDesignApi";
 import { isUserAuthenticated, isUserSubscribed, requireAuth } from "../../services/subscriptionService";
+import { downloadDesignReport } from "../../lib/designExport";
 import { useNavigate } from "react-router-dom";
 
 interface DesignSuggestionProps {
@@ -146,6 +147,39 @@ const DesignSuggestion = ({ roomImage, originalFile }: DesignSuggestionProps) =>
     setCurrentIndex((prev) => (prev === roomAnalysis.flashcards.length - 1 ? 0 : prev + 1));
   };
 
+  // Keyboard navigation: let users flip through suggestion flashcards with the
+  // left/right arrow keys once an analysis is available. Ignored while focus is
+  // inside a text field so typing is never hijacked.
+  useEffect(() => {
+    if (!roomAnalysis) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
+
+      if (event.key === "ArrowRight") {
+        setCurrentIndex((prev) => (prev === roomAnalysis.flashcards.length - 1 ? 0 : prev + 1));
+      } else if (event.key === "ArrowLeft") {
+        setCurrentIndex((prev) => (prev === 0 ? roomAnalysis.flashcards.length - 1 : prev - 1));
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [roomAnalysis]);
+
+  // Copy a color-scheme swatch label to the clipboard so users can paste it
+  // straight into a paint app or shopping list.
+  const handleCopyColor = async (color: string, e: React.MouseEvent) => {
+    e.preventDefault();
+    try {
+      await navigator.clipboard.writeText(color);
+      toast.success(`Copied "${color}" to clipboard`);
+    } catch {
+      toast.error("Couldn't copy color to clipboard");
+    }
+  };
+
   const handleFeedback = (positive: boolean, e: React.MouseEvent) => {
     e.preventDefault();
     toast.success(positive ? "Thanks for the positive feedback!" : "We'll improve our suggestions");
@@ -168,8 +202,20 @@ const DesignSuggestion = ({ roomImage, originalFile }: DesignSuggestionProps) =>
       navigate('/#pricing');
       return;
     }
-    
-    toast.success("Design recommendations saved!");
+
+    if (!roomAnalysis) {
+      toast.error("No analysis available to save yet");
+      return;
+    }
+
+    // Generate and download a formatted Markdown report of the full analysis.
+    try {
+      const fileName = downloadDesignReport(roomAnalysis);
+      toast.success(`Saved ${fileName}`);
+    } catch (error) {
+      console.error("Error exporting design report:", error);
+      toast.error("Failed to save recommendations. Please try again.");
+    }
   };
 
   const handleTryAgain = (e: React.MouseEvent) => {
@@ -299,12 +345,19 @@ const DesignSuggestion = ({ roomImage, originalFile }: DesignSuggestionProps) =>
                 else bgColor = 'bg-gray-300';
                 
                 return (
-                  <div key={idx} className="flex flex-col items-center">
-                    <div 
-                      className={`h-8 w-8 rounded-md border shadow-sm ${bgColor}`}
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={(e) => handleCopyColor(color, e)}
+                    className="flex flex-col items-center group focus:outline-none"
+                    title={`Copy "${color}" to clipboard`}
+                    aria-label={`Copy color ${color} to clipboard`}
+                  >
+                    <div
+                      className={`h-8 w-8 rounded-md border shadow-sm transition-transform group-hover:scale-110 group-focus-visible:ring-2 group-focus-visible:ring-primary ${bgColor}`}
                     />
-                    <span className="text-xs mt-1 whitespace-nowrap">{color}</span>
-                  </div>
+                    <span className="text-xs mt-1 whitespace-nowrap group-hover:text-primary">{color}</span>
+                  </button>
                 );
               })}
             </div>
@@ -337,7 +390,7 @@ const DesignSuggestion = ({ roomImage, originalFile }: DesignSuggestionProps) =>
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
-            <button 
+            <button
               className="h-8 w-8 rounded-full hover:bg-muted flex items-center justify-center"
               onClick={handleNext}
               aria-label="Next suggestion"
@@ -346,6 +399,11 @@ const DesignSuggestion = ({ roomImage, originalFile }: DesignSuggestionProps) =>
             </button>
           </div>
         </div>
+
+        {/* Hint that the flashcards can also be flipped with the keyboard. */}
+        <p className="text-[11px] text-muted-foreground mb-3">
+          Tip: use the ← / → arrow keys to browse suggestions.
+        </p>
         
         {/* Card Content */}
         <div className="bg-muted/30 p-4 rounded-lg mb-6">
