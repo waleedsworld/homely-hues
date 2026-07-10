@@ -8,7 +8,20 @@
 recommendations — color palettes, layout ideas and styling tips — in seconds. Upload a
 room, get a redesign. That's the whole vibe.
 
+<p>
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white" />
+  <img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" />
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white" />
+  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-Auth_&_DB-3FCF8E?logo=supabase&logoColor=white" />
+  <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg" />
+</p>
+
 <img src="docs/media/home-hero.png" alt="Homely Hues landing page" width="900" />
+
+<!-- Record a short walkthrough and save it to assets/demo.gif to render it here:
+<img src="assets/demo.gif" alt="Homely Hues walkthrough" width="900" />
+-->
 
 </div>
 
@@ -118,6 +131,25 @@ redesigning. 🎉
 npm run build     # outputs to dist/
 npm run preview   # preview the production build locally
 ```
+
+## 🏗️ How it fits together
+
+Homely Hues is a single-page React app that talks directly to Supabase for auth, data and
+storage — no bespoke backend to babysit. TanStack Query owns server state, React Router
+owns navigation, and shadcn/ui gives every screen an accessible, consistent surface.
+
+```mermaid
+flowchart LR
+    U["🧑 You"] --> UI["React SPA<br/>(Vite + TS + Tailwind)"]
+    UI -->|routing| RR["React Router"]
+    UI -->|server state| RQ["TanStack Query"]
+    RQ --> SB["Supabase<br/>Auth · Postgres · Storage"]
+    UI -->|room photo| SB
+    SB -->|design suggestions| UI
+```
+
+The upload flow lives in `src/components/design`, Supabase wiring in
+`src/integrations`, and subscription/payment logic in `src/services`.
 
 ## 📁 Project structure
 
