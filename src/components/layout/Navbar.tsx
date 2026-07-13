@@ -57,7 +57,6 @@ const Navbar = () => {
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Design", path: "/design" },
-    { name: "About", path: "/about" },
   ];
 
   const scrollToPricing = () => {
@@ -111,9 +110,9 @@ const Navbar = () => {
           className="text-xl font-medium flex items-center gap-2"
         >
           <span className="h-8 w-8 rounded-md bg-primary text-primary-foreground flex items-center justify-center">
-            ID
+            HH
           </span>
-          <span>InteriorDesign</span>
+          <span>Homely Hues</span>
         </Link>
 
         {/* Desktop Menu */}
