@@ -11,6 +11,7 @@ import PaymentCallback from "./pages/PaymentCallback";
 import Account from "./pages/Account";
 import NotFound from "./pages/NotFound";
 import BlogPost from "./pages/BlogPost"; // Add the blog post page
+import ScrollToTop from "./components/layout/ScrollToTop";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +21,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/design" element={<Design />} />

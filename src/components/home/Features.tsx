@@ -1,12 +1,13 @@
 
-import { 
-  Layout, 
-  ArrowUpRight, 
-  Sparkles, 
-  PaintBucket, 
-  ShoppingBag, 
-  RotateCcw, 
-  Layers 
+import { Link } from "react-router-dom";
+import {
+  Layout,
+  ArrowUpRight,
+  Sparkles,
+  PaintBucket,
+  ShoppingBag,
+  RotateCcw,
+  Layers
 } from "lucide-react";
 
 const features = [
@@ -66,12 +67,12 @@ const Features = () => {
               </div>
               <h3 className="text-xl font-medium mb-2">{feature.title}</h3>
               <p className="text-muted-foreground mb-4">{feature.description}</p>
-              <a 
-                href="#" 
+              <Link
+                to="/design"
                 className="inline-flex items-center text-sm font-medium text-primary underline-animation"
               >
-                Learn more <ArrowUpRight className="ml-1 h-4 w-4" />
-              </a>
+                Try it out <ArrowUpRight className="ml-1 h-4 w-4" />
+              </Link>
             </div>
           ))}
         </div>
