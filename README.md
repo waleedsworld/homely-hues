@@ -19,9 +19,9 @@ room, get a redesign. That's the whole vibe.
 
 <img src="docs/media/home-hero.png" alt="Homely Hues landing page" width="900" />
 
-<!-- Record a short walkthrough and save it to assets/demo.gif to render it here:
+<br />
+
 <img src="assets/demo.gif" alt="Homely Hues walkthrough" width="900" />
--->
 
 </div>
 
